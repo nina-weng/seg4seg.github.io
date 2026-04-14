@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Primary Meta Tags -->
+  <!-- TODO: Replace with your paper title and author names -->
+  <meta name="title" content="SEG4SEG: Identifying Systematic Failure Modes in Segmentation by Subgroup Discovery Methods">
+  <!-- TODO: Write a compelling 150-160 character description of your research -->
+  <meta name="description" content="A systematic categorization of failure modes in medical image segmentation reveals that slice discovery methods can effectively identify critical subgroup errors without requiring manual annotations.">
+  <!-- TODO: Add 5-10 relevant keywords for your research area -->
+  <meta name="keywords" content="Subgroup discovery, Segmentation, Shortcut Learning, Annotation Bias, Systematic Error">
+  <!-- TODO: List all authors -->
+  <meta name="author" content="Nina Weng, Eike Petersen, Alceu Bissoto, Susu Sun, Lisa M. Koch, Aasa Feragen, Siavash Bigdeli, Christian F. Baumgartner">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <!-- TODO: Replace with your institution or lab name -->
+  <meta property="og:site_name" content="Project Page">
+  <!-- TODO: Same as paper title above -->
+  <meta property="og:title" content="SEG4SEG: Identifying Systematic Failure Modes in Segmentation by Subgroup Discovery Methods">
+  <!-- TODO: Same as description above -->
+  <meta property="og:description" content="A systematic categorization of failure modes in medical image segmentation reveals that slice discovery methods can effectively identify critical subgroup errors without requiring manual annotations.">
+  <!-- TODO: Replace with your actual website URL -->
+  <!-- <meta property="og:url" content="https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE"> -->
+  <!-- TODO: Create a 1200x630px preview image and update path -->
+  <!-- <meta property="og:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Patronus: Interpretable Diffusion Models with Prototypes - Research Preview"> -->
+  <!-- <meta property="article:published_time" content="2026-02-03T00:00:00.000Z"> -->
+  <!-- <meta property="article:author" content="Nina Weng">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="Interpretability">
+  <meta property="article:tag" content="Diffusion Models"> -->
+
+
+
+  <!-- Academic/Research Specific -->
+  <!-- <meta name="citation_title" content="SEG4SEG: Identifying Systematic Failure Modes in Segmentation by Subgroup Discovery Methods">
+  <meta name="citation_author" content="Weng, Nina">
+  <meta name="citation_author" content="Petersen, Eike">
+  
+  <meta name="citation_author" content="Feragen, Aasa">
+  <meta name="citation_author" content="Bigdeli, Siavash">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="ICLR">
+  <meta name="citation_pdf_url" content="https://YOUR_DOMAIN.com/static/pdfs/paper.pdf"> -->
+
+
+  <!-- TODO: Replace with your paper title and authors -->
+  <title>SEG4SEG: Identifying Systematic Failure Modes in Segmentation by Subgroup Discovery Methods</title>
+  
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/puzzle-piece-google.svg">
+  <link rel="apple-touch-icon" href="static/images/puzzle-piece-google.svg">
+  
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- font -->
+  <!-- <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&display=swap" rel="stylesheet"> -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quintessential&display=swap" rel="stylesheet">
+  
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  
+  
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+  
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "PAPER_TITLE",
+    "description": "BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "FIRST_AUTHOR_NAME",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "INSTITUTION_NAME"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "SECOND_AUTHOR_NAME",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "INSTITUTION_NAME"
+        }
+      }
+    ],
+    "datePublished": "2024-01-01",
+    "publisher": {
+      "@type": "Organization",
+      "name": "CONFERENCE_OR_JOURNAL_NAME"
+    },
+    "url": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE",
+    "image": "https://YOUR_DOMAIN.com/static/images/social_preview.png",
+    "keywords": ["KEYWORD1", "KEYWORD2", "KEYWORD3", "machine learning", "computer vision"],
+    "abstract": "FULL_ABSTRACT_TEXT_HERE",
+    "citation": "BIBTEX_CITATION_HERE",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mainEntity": {
+      "@type": "WebPage",
+      "@id": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE"
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "RESEARCH_AREA_1"
+      },
+      {
+        "@type": "Thing", 
+        "name": "RESEARCH_AREA_2"
+      }
+    ]
+  }
+  </script>
+  
+  <!-- Website/Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "INSTITUTION_OR_LAB_NAME",
+    "url": "https://YOUR_INSTITUTION_WEBSITE.com",
+    "logo": "https://YOUR_DOMAIN.com/static/images/favicon.ico",
+    "sameAs": [
+      "https://twitter.com/YOUR_TWITTER_HANDLE",
+      "https://github.com/YOUR_GITHUB_USERNAME"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+
+
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <!-- TODO: Replace with your paper title -->
+            <h1 class="title is-2 publication-title">SEG4SEG: Identifying Systematic Failure Modes in Segmentation by Subgroup Discovery Methods</h1>
+            <div class="is-size-5 publication-authors">
+              <!-- TODO: Replace with your paper authors and their personal links -->
+              <span class="author-block">
+                <a href="https://nina-weng.github.io/" target="_blank">Nina Weng</a><sup>1</sup>,</span>
+                <span class="author-block">
+                  <a href="https://e-pet.github.io/" target="_blank">Eike Petersen</a><sup>2,3</sup>,</span>
+                <span class="author-block">
+                    <a href="https://scholar.google.com/citations?user=tV12auAAAAAJ&hl=en" target="_blank">Alceu Bissoto</a><sup>4,5</sup>,</span>
+                  <span class="author-block">
+                      <a href="https://scholar.google.com/citations?user=cyGvnh8AAAAJ&hl=en" target="_blank">Susu Sun</a><sup>6</sup>,</span>
+                      <span class="author-block">
+                        <a href="https://www.mlm-lab.ch/" target="_blank">Lisa M. Koch</a><sup>4,5</sup>,</span>
+                <span class="author-block">
+                  <a href="https://www2.compute.dtu.dk/~afhar/" target="_blank">Aasa Feragen</a><sup>1</sup>,</span>
+                  <span class="author-block">
+                    <a href="https://people.compute.dtu.dk/sarbi/" target="_blank">Siavash Bigdeli</a><sup>1</sup>,
+                  </span>
+                  <span class="author-block">
+                    <a href="https://baumgach.github.io/" target="_blank">
+                      Christian F. Baumgartner</a><sup>7</sup></span>
+                  </div>
+
+                  <div class="is-size-7 publication-authors">
+                    <!-- TODO: Replace with your institution and conference/journal info -->
+                    <span class="author-block">1 Technical University of Denmark, Kongens Lyngby, Denmark<br>
+                      2 Fraunhofer Institute for Digital Medicine MEVIS, Bremen, Germany<br>
+                      3 Hannover Medical School, Institute for Diagnostic and Interventional Radiology, Hanover, Germany<br>
+                      4 Department of Diabetes, Endocrinology, Nutritional Medicine and Metabolism UDEM, Inselspital,
+                      Bern University Hospital, University of Bern, Switzerland<br>
+                      5 Department of Digital Medicine, University of Bern, Switzerland<br>
+                      6 Cluster of Excellence: Machine Learning - New Perspectives for Science, University of Tübingen,
+                      Germany<br>
+                      7 Faculty of Health Sciences and Medicine, University of Lucerne, Switzerland<br></span></div>
+
+                  <div class="is-size-5 publication-authors"><span class="author-block"><b>Accepted at MIDL 2026 (Spotlight)</b></span>
+                  </div>
+
+                  <div class="column has-text-centered">
+                    <div class="publication-links">
+                         <!-- TODO: Update with your arXiv paper ID -->
+                      <span class="link-block">
+                        <a href="https://openreview.net/pdf?id=dbZEIwiAon" target="_blank"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                          <i class="fas fa-file-pdf"></i>
+                        </span>
+                        <span>Paper</span>
+                      </a>
+                    </span>
+
+                    <!-- TODO: Add your supplementary material PDF or remove this section -->
+                    <!-- <span class="link-block">
+                      <a href="static/pdfs/patronus_sup.pdf" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                      </span>
+                      <span>Supplementary</span>
+                    </a>
+                  </span> -->
+
+                  <!-- TODO: Replace with your GitHub repository URL -->
+                  <span class="link-block">
+                    <a href="https://github.com/nina-weng/seg4seg/" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+                <!-- TODO: Update with your arXiv paper ID -->
+                
+              <span class="link-block">
+                <a href="#" target="_blank"
+                class="external-link button is-normal is-rounded is-dark"
+                style="pointer-events: none; opacity: 0.5;" title="Coming Soon">
+                  <span class="icon">
+                    <i class="fas fa-eye"></i>
+                  </span>
+                  <span>arXiv (Coming Soon)</span>
+                </a>
+              </span>
+
+
+
+                <!-- demo -->
+              <!-- <span class="link-block">
+                <a href="#" target="_blank"
+                class="external-link button is-normal is-rounded is-dark"
+                style="pointer-events: none; opacity: 0.5;" title="Coming Soon">
+                  <span class="icon">
+                    <i class="fas fa-eye"></i>
+                  </span>
+                  <span>Demo (Coming Soon)</span>
+                </a>
+              </span> -->
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Teaser figure -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="static/images/pipeline_v2_page-0001.jpg" alt="Main figure description" style="width: 100%;margin-bottom: 20px;">
+      <h2 class="subtitle has-text-centered">
+        <p class="subtitle has-text-centered">
+          <b>Proposed SEG4SEG framework</b> (with three steps): (1) <b>Embedding</b> the image/annotation information; 
+            (2) <b>Clustering</b> using both image
+            embedding and performance score; (3) <b>Inspecting</b> the problematic slices.
+        </p>
+      </h2>
+    </div>
+  </div>
+</section>
+<!-- End teaser figure -->
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <!-- TODO: Replace with your paper abstract -->
+          <p>
+            Deep learning models for medical image segmentation can achieve high overall performance but fail systematically on critical subgroups. 
+            While Slice Discovery Methods (SDM) have shown promise in revealing classification failures, 
+            their effectiveness for segmentation remains unexplored. Moreover, 
+            although various systematic failures have been reported in segmentation tasks, 
+            no prior work has systematically categorized them. In this work, we address both gaps. 
+            First, we categorize potential sources of systematic errors in medical image segmentation. 
+            Second, we empirically investigate whether SDMs can identify problematic slices in each of those categories without manual annotations.
+             Our evaluation covers four controlled failure types and two real-world failure cases, 
+             using medical imaging datasets and explicit success criteria for SDM evaluation. 
+             Our experiments show that SDMs adapted for segmentation can identify systematic errors, 
+             demonstrating their potential for failure analysis in medical imaging.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+<section class="section" style="padding-top: 3rem; padding-bottom: 3rem;">
+  <div class="container is-max-desktop">
+    
+    <!-- Title -->
+    <div class="has-text-centered mb-6">
+      <h2 class="title is-3">Taxonomy of Segmentation Failure Modes and Experiment Design</h2>
+      <p class="subtitle is-6 has-text-grey" style="max-width: 900px; margin: 0 auto;">
+        We systematically categorize segmentation failure modes and design representative
+        experiments to evaluate whether the SDM can uncover them.
+      </p>
+    </div>
+
+    <div class="box" style="padding: 2rem;">
+
+      <!-- Taxonomy -->
+
+
+      <h3 class="title is-5 mb-4">Failure Mode Taxonomy</h3>
+
+<p class="is-6 has-text-left has-text-grey">
+  More details and examples of each failure mode can be found in the paper.
+</p>
+
+<div class="columns is-multiline">
+
+  <!-- Shortcuts -->
+  <div class="column is-6">
+    <div class="box" style="padding: 1.5rem; height: 100%; border-radius: 12px;">
+      <span class="tag is-danger is-light is-medium mb-2">Shortcuts</span>
+      <p class="is-size-7 mb-2">
+        Models rely on spurious correlations instead of meaningful visual patterns.
+      </p>
+      <ul class="is-size-7">
+        <li><strong>Sample-level:</strong> global artifacts (e.g., calipers)</li>
+        <li><strong>Pixel-level:</strong> spatial bias (e.g., center cropping)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Label Noise -->
+  <div class="column is-6">
+    <div class="box" style="padding: 1.5rem; height: 100%; border-radius: 12px;">
+      <span class="tag is-warning is-light is-medium mb-2">Label Noise</span>
+      <p class="is-size-7 mb-2">
+        Inconsistencies in annotations that models may learn.
+      </p>
+      <ul class="is-size-7">
+        <li><strong>Annotation Style:</strong> subjective boundary definitions</li>
+        <li><strong>Annotation Error:</strong> omission or incorrect labeling</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Underrepresentation -->
+  <div class="column is-6">
+    <div class="box" style="padding: 1.5rem; height: 100%; border-radius: 12px;">
+      <span class="tag is-info is-light is-medium mb-2">Underrepresentation</span>
+      <p class="is-size-7">
+        Poor performance on rare cases, minority groups, or small structures due to limited data coverage.
+      </p>
+    </div>
+  </div>
+
+  <!-- Difficult Cases -->
+  <div class="column is-6">
+    <div class="box" style="padding: 1.5rem; height: 100%; border-radius: 12px;">
+      <span class="tag is-primary is-light is-medium mb-2">Difficult Cases</span>
+      <p class="is-size-7">
+        Intrinsic difficulty caused by image quality, structural complexity, or high variability.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+      <hr>
+
+      <!-- Experiment Design -->
+      <h3 class="title is-5 mb-3">Experiment Design</h3>
+      <p class="mb-4">
+        Based on this taxonomy, we construct four representative experimental cases by introducing
+        controlled perturbations corresponding to different failure modes. We then evaluate whether
+        the SDM can successfully identify these failures.
+      </p>
+
+      <!-- Table -->
+      <div class="mt-5">
+        <h4 class="title is-6 mb-3">Overview of Experimental Cases</h4>
+        <div class="table-container">
+          <table class="table is-striped is-hoverable is-fullwidth is-size-7">
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Failure Mode</th>
+                <th>Real-world Case</th>
+                <th>Dataset</th>
+                <th>Failure Attribute (<i>a<sub>f</sub></i>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>A</strong></td>
+                <td>Shortcut (sample level)</td>
+                <td>Calipers in ultrasound</td>
+                <td>HC18</td>
+                <td>Non-caliper</td>
+              </tr>
+              <tr>
+                <td><strong>B</strong></td>
+                <td>Shortcut (pixel level)</td>
+                <td>Central cropping in skin lesions</td>
+                <td>ISIC2018</td>
+                <td>Non-central masking</td>
+              </tr>
+              <tr>
+                <td><strong>C</strong></td>
+                <td>Annotation style</td>
+                <td>Boundary style in skin lesions</td>
+                <td>ISIC2018</td>
+                <td>Polygon-style annotation</td>
+              </tr>
+              <tr>
+                <td><strong>D</strong></td>
+                <td>Difficult cases</td>
+                <td>Low-quality retinal images</td>
+                <td>FIVES</td>
+                <td>Low quality</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="has-text-grey is-size-7">
+          <strong>Table 1.</strong> Overview of failure modes and corresponding datasets.
+        </p>
+      </div>
+
+      <!-- Figure -->
+      <div class="mt-6">
+        <h4 class="title is-6 mb-3">Visual Overview</h4>
+        <div class="has-text-centered">
+          <img src="static/images/illu_allcases_page-0001.jpg"
+               alt="Overview of the four experimental cases"
+               style="max-width: 80%; border-radius: 12px;">
+        </div>
+        <p class="has-text-grey is-size-7 has-text-centered mt-2">
+          <strong>Figure 1.</strong> Illustration of failure modes across four experimental cases. 
+          Green backgrounds indicate samples that dominate the dataset, 
+          while red backgrounds highlight samples with systematic errors that we aim to identify and slice out using SDM methods.
+          For demonstration purposes, we show the same sample with and without manipulation to amplify differences; 
+          in actual experiments, manipulated and unmanipulated versions of the same sample are never included in the same run. The added calipers in Case A are exaggerated for visual clarity.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="section" style="padding-top: 3rem; padding-bottom: 3rem;">
+  <div class="container is-max-desktop">
+    <div class="box" style="padding: 2rem; border-radius: 16px;">
+
+      <!-- Title -->
+      <div class="has-text-centered mb-6">
+        <h2 class="title is-3">Proposed Framework: SEG4SEG</h2>
+        <p class="subtitle is-6 has-text-grey" style="max-width: 760px; margin: 0 auto;">
+          A segmentation-aware slice discovery framework with representation and evaluation extensions.
+        </p>
+      </div>
+
+      <!-- Pipeline Card -->
+      <div class="box mb-5 method-card"
+           style="padding: 1.8rem; border-radius: 14px; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+        <span class="tag is-dark is-light is-medium mb-3">Pipeline</span>
+
+        <p class="mb-3">
+          SEG4SEG follows a three-step pipeline:
+        </p>
+
+        <ol class="is-size-7" style="margin-left: 1.2rem;">
+          <li class="mb-2">
+            <strong>Representation.</strong>
+            Each sample is embedded using both image features and performance-related information.
+            We use CLIP for image embeddings and metrics such as Dice and PPV for performance embeddings,
+            followed by UMAP for dimensionality reduction.
+          </li>
+
+          <li class="mb-2">
+            <strong>Clustering.</strong>
+            A Gaussian Mixture Model (GMM) is applied to the joint representation, enabling flexible
+            weighting between image and performance information.
+          </li>
+
+          <li>
+            <strong>Inspection.</strong>
+            The resulting clusters are analyzed to identify coherent slices associated with systematic
+            segmentation failures.
+          </li>
+        </ol>
+      </div>
+
+      <!-- Key Design Cards -->
+      <div class="columns is-multiline">
+
+        <div class="column is-6">
+          <div class="box method-card"
+               style="padding: 1.5rem; height: 100%; border-radius: 14px; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+            <span class="tag is-info is-light is-medium mb-3">
+              1. Representation Variants
+            </span>
+
+            <p class="is-size-7 mb-3">
+              SEG4SEG extends both image and performance representations to better capture
+              segmentation-specific, pixel-level information.
+            </p>
+
+            <ul class="is-size-7" style="margin-left: 1.1rem;">
+              <li class="mb-2">
+                <strong>Image space:</strong> masked inputs using ground-truth or predicted masks
+              </li>
+              <li>
+                <strong>Performance space:</strong> confusion-aware metrics such as PPV and NPV
+                to distinguish different error types
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="column is-6">
+          <div class="box method-card"
+               style="padding: 1.5rem; height: 100%; border-radius: 14px; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+            <span class="tag is-primary is-light is-medium mb-3">
+              2. Success Criterion
+            </span>
+
+            <p class="is-size-7 mb-3">
+              We explicitly define when a discovered slice corresponds to a meaningful failure mode.
+            </p>
+
+            <ul class="is-size-7" style="margin-left: 1.1rem;">
+              <li class="mb-2"><strong>High purity:</strong> enriched for the failure-related attribute</li>
+              <li class="mb-2"><strong>Low performance:</strong> belongs to lower-performing samples</li>
+              <li><strong>Sufficient size:</strong> large enough to be reliable and inspectable</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .method-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(10, 10, 10, 0.10);
+  }
+</style>
+
+<section class="section" style="padding-top: 3rem; padding-bottom: 3rem;">
+  <div class="container is-max-desktop">
+    <div class="box" style="padding: 2rem; border-radius: 16px;">
+
+      <!-- Title -->
+      <div class="has-text-centered mb-6">
+        <h2 class="title is-3">Key Findings</h2>
+        <p class="subtitle is-6 has-text-grey" style="max-width: 820px; margin: 0 auto;">
+          SEG4SEG effectively identifies problematic slices and highlights the importance of
+          segmentation-aware representations and evaluation criteria.
+        </p>
+      </div>
+
+      <!-- Figure -->
+      <div class="mt-4 mb-6">
+        <div class="has-text-centered">
+          <img src="static/images/result_sdm_reb_page-0001.jpg"
+               alt="Main results of SEG4SEG"
+               style="max-width: 100%; border-radius: 12px;">
+        </div>
+        <p class="has-text-grey is-size-7 has-text-centered mt-2">
+          <strong>Figure.</strong> SDM results across cases.
+          (a) Detection rates under varying failure prevalence.
+          (b) Case A: the proposed criterion is more sensitive to performance gaps than purity or performance alone.
+          (c) Case C: segmentation-specific embeddings improve detection.
+        </p>
+      </div>
+
+      <!-- Findings -->
+      <div class="columns is-multiline">
+
+        <!-- Finding 1 -->
+        <div class="column is-6">
+          <div class="box result-card"
+               style="padding: 1.5rem; height: 100%; border-radius: 14px;">
+            <span class="tag is-danger is-light is-medium mb-3">Finding 1</span>
+            <p class="is-size-6 mb-2"><strong>SEG4SEG reliably detects problematic slices.</strong></p>
+            <p class="is-size-7">
+              High detection rates are achieved across most cases, even at low prevalence (5%).
+              Pixel-level shortcuts (Case B) are more challenging due to sample-level grouping.
+            </p>
+          </div>
+        </div>
+
+        <!-- Finding 2 -->
+        <div class="column is-6">
+          <div class="box result-card"
+               style="padding: 1.5rem; height: 100%; border-radius: 14px;">
+            <span class="tag is-warning is-light is-medium mb-3">Finding 2</span>
+            <p class="is-size-6 mb-2"><strong>Purity and performance disparity alone are insufficient.</strong></p>
+            <p class="is-size-7">
+              Neither metric reliably indicates meaningful slice discovery, and high purity does not
+              necessarily correspond to the true source of performance degradation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Finding 3 -->
+        <div class="column is-6">
+          <div class="box result-card"
+               style="padding: 1.5rem; height: 100%; border-radius: 14px;">
+            <span class="tag is-primary is-light is-medium mb-3">Finding 3</span>
+            <p class="is-size-6 mb-2"><strong>The proposed criterion better reflects failure impact.</strong></p>
+            <p class="is-size-7">
+              Pass rates increase with the performance gap between failure-related and unaffected samples,
+              indicating stronger alignment with real model failures.
+            </p>
+          </div>
+        </div>
+
+        <!-- Finding 4 -->
+        <div class="column is-6">
+          <div class="box result-card"
+               style="padding: 1.5rem; height: 100%; border-radius: 14px;">
+            <span class="tag is-info is-light is-medium mb-3">Finding 4</span>
+            <p class="is-size-6 mb-2"><strong>Segmentation-specific embeddings are critical.</strong></p>
+            <p class="is-size-7">
+              Default embeddings may fail to detect certain errors, while mask-aware inputs and
+              confusion-aware metrics (e.g., PPV) significantly improve detection.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .result-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .result-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(10, 10, 10, 0.10);
+  }
+</style>
+
+<section class="section" style="padding-top: 3rem; padding-bottom: 3rem;">
+  <div class="container is-max-desktop">
+    <div class="box" style="padding: 2rem; border-radius: 16px;">
+
+      <!-- Title -->
+      <div class="has-text-centered mb-6">
+        <h2 class="title is-3">SEG4SEG on Real-world Datasets</h2>
+        <p class="subtitle is-6 has-text-grey" style="max-width: 820px; margin: 0 auto;">
+          SEG4SEG generalizes to real-world data and uncovers meaningful failure modes without synthetic perturbations.
+        </p>
+      </div>
+
+      <!-- Intro -->
+      <div class="content has-text-justified" style="max-width: 900px; margin: 0 auto;">
+        <p>
+          Applying SEG4SEG to real-world datasets (ISIC2018 and FIVES) reveals failure modes
+          such as annotation inconsistencies and low image quality. The discovered slices
+          exhibit clear performance differences and pass the proposed criteria, confirming
+          that they correspond to meaningful sources of model failure.
+        </p>
+      </div>
+
+      <!-- Figure 4 -->
+      <div class="mt-6 mb-6">
+        <div class="has-text-centered">
+          <img src="static/images/wild_data_page-0001.jpg"
+               alt="Real-world results of SEG4SEG"
+               style="max-width: 100%; border-radius: 12px;">
+        </div>
+        <p class="has-text-grey is-size-7 has-text-centered mt-2">
+          <strong>Figure 4.</strong> SEG4SEG uncovers real-world failure modes.
+          (a) Annotation style differences in skin lesion segmentation.
+          (b) Low image quality in retinal imaging.
+          The proposed criteria align with performance disparities across subgroups.
+        </p>
+      </div>
+
+      <!-- Figure 5 -->
+      <div class="mt-6">
+        <div class="has-text-centered">
+          <img src="static/images/fives_samples_page-0001.jpg"
+               alt="Example SDM result on FIVES"
+               style="max-width: 100%; border-radius: 12px;">
+        </div>
+        <p class="has-text-grey is-size-7 has-text-centered mt-2">
+          <strong>Figure 5.</strong> Example SDM result on the FIVES dataset.
+          Low-performing clusters contain a higher proportion of low-quality images,
+          and visual inspection confirms clear differences between clusters.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <section class="hero is-small" style="margin-top: 50px;">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <h2 class="title is-3 has-text-centered">Acknowledgements</h2>
+        <div class="content has-text-justified">
+          <p>NW, AF and SB were partially funded by DTU Compute, the Technical University of Denmark; the Pioneer Centre for AI (DNRF grant nr P1); and the Novo Nordisk Foundation through the Center for Basic Machine Learning Research in Life Science (MLLS, grant NNF20OC0062606). 
+            This work was conducted during NW’s external research stay, with the stay partially supported by Otto Mønsted foundation, IDAs og Berg-Nielsens Studie-og støttefond and travel scholarship from DTU.
+            LMK and AB were supported by the Diabetes Center Berne. 
+            SS was supported by Deutsche Forschungsgemeinschaft (DFG) – EXC number 2064/1 – Project number 390727645, the Carl Zeiss Foundation in the project ``Certification and Foundations of Safe Machine Learning Systems in Healthcare".
+            The funding agencies had no influence on the writing of the manuscript nor on the decision to submit it for publication. 
+            </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@inproceedings{weng2026seg4seg,
+        title={SEG4SEG: Identifying Systematic Failure Modes in Segmentation by Subgroup Discovery Methods},
+        author={Weng, Nina and Petersen, Eike and Bissoto, Alceu and Sun, Susu and Koch, Lisa M and Feragen, Aasa and Bigdeli, Siavash and Baumgartner, Christian F},
+        booktitle={Medical Imaging with Deep Learning},
+        year={2026}
+      }
+</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Statcounter tracking code -->
+  
+<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+    <!-- End of Statcounter Code -->
+
+  </body>
+  </html>
